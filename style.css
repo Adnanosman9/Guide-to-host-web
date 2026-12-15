@@ -1,0 +1,220 @@
+:root {
+  --bg: #f8f9fc;
+  --grid-line: rgba(99, 115, 165, 0.09);
+  --surface: #ffffff;
+  --ink: #2d2936;
+  --muted: #5a5666;
+  --coral: #ee3b55;
+  --yellow: #f9d56e;
+  --indigo: #3f4ee0;
+  --green: #1ea653;
+  --border: #e4e7f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero matching the reference theme */
+.hero {
+  text-align: center;
+  padding: 64px 0 44px;
+}
+
+.eyebrow {
+  color: var(--indigo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.3rem, 5.5vw, 3.7rem);
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: var(--coral);
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.highlight::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 11px;
+  background: var(--yellow);
+  border-radius: 999px;
+  transform: rotate(-1deg);
+  z-index: -1;
+}
+
+.subtitle {
+  max-width: 580px;
+  margin: 0 auto 26px;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.starter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(45, 41, 54, 0.06);
+}
+
+.starter-pill .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+code {
+  background: #f1f3f9;
+  color: var(--indigo);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* Step Cards: Text + Visual side-by-side on desktop, stacked on mobile */
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-bottom: 64px;
+}
+
+.step-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(45, 41, 54, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(45, 41, 54, 0.08);
+}
+
+.step-finish {
+  border-color: rgba(30, 166, 83, 0.45);
+  background: linear-gradient(135deg, #ffffff 65%, #f2fbf5 100%);
+}
+
+.step-badge {
+  display: inline-block;
+  background: var(--coral);
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.badge-success {
+  background: var(--green);
+}
+
+.step-info h2 {
+  font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.mini-steps {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-steps strong {
+  color: var(--ink);
+}
+
+.mini-steps a {
+  color: var(--indigo);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.step-visual {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: #0d1117;
+  box-shadow: 0 6px 18px rgba(13, 17, 23, 0.12);
+}
+
+.step-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.footer {
+  text-align: center;
+  padding: 28px 20px 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 780px) {
+  .step-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 18px;
+  }
+}
