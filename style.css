@@ -539,3 +539,17 @@ code {
 .filter-btn {
   background: var(--pill-bg);
 }
+
+.my-btn2 {
+  background-color: #5865F2;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block; 
+  margin-top: 16px;      
+  text-decoration: none;
+}
